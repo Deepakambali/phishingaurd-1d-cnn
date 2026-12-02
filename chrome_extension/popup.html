@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>PhishGuard URL Scanner</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <main class="popup-shell">
+      <header class="popup-header">
+        <div>
+          <h1 class="popup-title">PhishGuard</h1>
+          <p class="popup-subtitle">1D-CNN URL Threat Scanner</p>
+        </div>
+        <button id="scan-tab-btn" type="button" class="btn-ghost" title="Scan active browser tab">
+          Current Tab
+        </button>
+      </header>
+
+      <form id="scan-form" class="scan-form">
+        <label for="url-input" class="sr-only">URL to inspect</label>
+        <input
+          id="url-input"
+          type="text"
+          placeholder="https://example.com/login"
+          autocomplete="off"
+          required
+        />
+        <button id="scan-btn" type="submit" class="btn-primary">Scan</button>
+      </form>
+
+      <section id="result-card" class="result-card hidden" aria-live="polite">
+        <div class="result-head">
+          <div class="status-row">
+            <span id="status-orb" class="status-orb"></span>
+            <span id="status-label" class="status-label">Safe</span>
+          </div>
+          <span id="confidence-text" class="confidence-text">96.4%</span>
+        </div>
+
+        <p id="scanned-url" class="scanned-url"></p>
+
+        <div class="prob-bars">
+          <div class="prob-row">
+            <span>Safe</span>
+            <div class="bar-track"><div id="bar-safe" class="bar-fill bar-safe"></div></div>
+            <span id="pct-safe" class="pct-num">0%</span>
+          </div>
+          <div class="prob-row">
+            <span>Suspicious</span>
+            <div class="bar-track"><div id="bar-suspicious" class="bar-fill bar-suspicious"></div></div>
+            <span id="pct-suspicious" class="pct-num">0%</span>
+          </div>
+          <div class="prob-row">
+            <span>Phishing</span>
+            <div class="bar-track"><div id="bar-phishing" class="bar-fill bar-phishing"></div></div>
+            <span id="pct-phishing" class="pct-num">0%</span>
+          </div>
+        </div>
+
+        <ul id="signals-list" class="signals-list"></ul>
+      </section>
+
+      <p id="error-box" class="error-box hidden"></p>
+
+      <section class="history-section">
+        <div class="history-header">
+          <span>Recent Scans</span>
+          <button id="clear-history-btn" type="button" class="btn-link">Clear</button>
+        </div>
+        <ul id="history-list" class="history-list"></ul>
+      </section>
+    </main>
+
+    <script src="popup.js"></script>
+  </body>
+</html>

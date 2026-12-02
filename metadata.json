@@ -1,0 +1,6 @@
+{
+  "name": "PhishGuard 1D-CNN",
+  "description": "Production-ready URL Scanner and Gmail Phishing Protection powered by a character-level 1D Convolutional Neural Network, FastAPI backend, and Manifest V3 Chrome Extension.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
