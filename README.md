@@ -1,4 +1,61 @@
-# PhishGuard 1D-CNN URL Scanner & Gmail Protection
+# PhishGuard - 1D-CNN Phishing Detection System
+
+A real-time phishing detection project that analyzes URLs and email content using a character-level 1D-CNN model. The project includes a React web interface, an Express/TypeScript server, a FastAPI ML backend, and a Manifest V3 Chrome extension for Gmail protection.
+
+## Features
+
+- URL phishing detection using a character-level 1D-CNN
+- Gmail email and link scanning
+- Real-time Gmail link highlighting
+- Chrome extension popup with manual URL scanning
+- Scan history stored using `chrome.storage`
+- FastAPI API with `/scan-url`, `/scan-email`, and `/health` endpoints
+- React and TypeScript web dashboard
+- Optional Redis caching
+- Model training and evaluation scripts
+
+## Technology Stack
+
+- **Frontend:** React 19, TypeScript, Vite
+- **Web Server:** Node.js, Express, TSX
+- **ML/API Backend:** Python, FastAPI
+- **Machine Learning:** TensorFlow/Keras, NumPy, Pandas
+- **Browser Extension:** Chrome Manifest V3, JavaScript
+- **Caching:** In-memory LRU cache or Redis
+
+## Project Structure
+
+```text
+phishingaurd-1d-cnn/
+├── backend/
+│   ├── app.py              # FastAPI application and scan endpoints
+│   ├── main.py
+│   ├── url_scanner.py
+│   └── requirements.txt
+├── chrome_extension/
+│   ├── manifest.json       # Chrome Manifest V3 configuration
+│   ├── content.js          # Gmail link extraction and page indicators
+│   ├── popup.html
+│   ├── popup.js
+│   ├── popup.css
+│   └── styles.css
+├── ml_engine/
+│   ├── train_cnn.py        # 1D-CNN model training
+│   ├── evaluate.py         # Model evaluation
+│   ├── preprocess.py       # URL preprocessing and character vocabulary
+│   ├── artifacts/          # Saved model and vocabulary
+│   └── requirements.txt
+├── src/
+│   ├── App.tsx
+│   ├── components/
+│   ├── main.tsx
+│   ├── index.css
+│   └── types.ts
+├── server.ts               # Express and application server
+├── package.json
+├── vite.config.ts
+├── start_phishguard.bat
+└── README.md# PhishGuard 1D-CNN URL Scanner & Gmail Protection
 
 A three-module phishing detection system powered by a character-level 1D Convolutional Neural Network (CNN), a FastAPI inference server with caching, and a Manifest V3 Chrome Extension for Gmail.
 
