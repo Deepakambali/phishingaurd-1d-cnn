@@ -59,23 +59,7 @@ phishingaurd-1d-cnn/
 
 A three-module phishing detection system powered by a character-level 1D Convolutional Neural Network (CNN), a FastAPI inference server with caching, and a Manifest V3 Chrome Extension for Gmail.
 
-## Project Structure
-phishguard/
-├── ml_engine/
-│   ├── requirements.txt
-│   ├── preprocess.py        # URL normalization, char vocab (max len 200), lexical signals
-│   ├── train_cnn.py         # Multi-scale Conv1D (k=3,5,7) + MaxPool + GlobalMaxPool + Dense
-│   └── evaluate.py          # Kaggle Phishing URLs / PhishTank evaluation script
-├── backend/
-│   ├── requirements.txt
-│   └── app.py               # FastAPI server (/scan-url, /scan-email, /health) + CORS + LRU/Redis cache
-└── chrome_extension/
-    ├── manifest.json        # Manifest V3 configuration for mail.google.com
-    ├── content.js           # MutationObserver Gmail link extractor & Alert Light injector
-    ├── styles.css           # Pulsing Alert Light animations, tooltip, and inline link highlights
-    ├── popup.html           # Manual URL Scanner UI
-    ├── popup.css
-    └── popup.js             # Real-time popup scanner & chrome.storage history
+
 
 ## Step-by-Step Setup
 
