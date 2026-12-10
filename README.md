@@ -3,8 +3,6 @@
 A three-module phishing detection system powered by a character-level 1D Convolutional Neural Network (CNN), a FastAPI inference server with caching, and a Manifest V3 Chrome Extension for Gmail.
 
 ## Project Structure
-
-```text
 phishguard/
 ├── ml_engine/
 │   ├── requirements.txt
@@ -21,7 +19,6 @@ phishguard/
     ├── popup.html           # Manual URL Scanner UI
     ├── popup.css
     └── popup.js             # Real-time popup scanner & chrome.storage history
-```
 
 ## Step-by-Step Setup
 
